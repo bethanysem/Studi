@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 
 interface GameContextType {
   coins: number;
@@ -16,27 +16,26 @@ export function useGame() {
   return context;
 }
 
+const getInitialGameState = (): { coins: number; level: number } => {
+  if (typeof window === "undefined") return { coins: 0, level: 1 };
+  const savedCoins = localStorage.getItem("studyhub-coins");
+  const savedLevel = localStorage.getItem("studyhub-level");
+  const coins = savedCoins ? parseInt(savedCoins, 10) : 0;
+  const level = savedLevel ? parseInt(savedLevel, 10) : 1;
+  return { coins, level };
+};
+
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [coins, setCoins] = useState(0);
-  const [level, setLevel] = useState(1);
-
-  useEffect(() => {
-    const savedCoins = localStorage.getItem("studyhub-coins");
-    const savedLevel = localStorage.getItem("studyhub-level");
-    if (savedCoins) setCoins(parseInt(savedCoins, 10));
-    if (savedLevel) setLevel(parseInt(savedLevel, 10));
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("studyhub-coins", coins.toString());
-    localStorage.setItem("studyhub-level", level.toString());
-  }, [coins, level]);
+  const [coins, setCoins] = useState(getInitialGameState().coins);
+  const [level, setLevel] = useState(getInitialGameState().level);
 
   const addCoins = (amount: number) => {
     setCoins((c) => c + amount);
     const newTotal = coins + amount;
     const newLevel = Math.floor(newTotal / 100) + 1;
     if (newLevel > level) setLevel(newLevel);
+    localStorage.setItem("studyhub-coins", (coins + amount).toString());
+    localStorage.setItem("studyhub-level", Math.floor((coins + amount) / 100 + 1).toString());
   };
 
   return (

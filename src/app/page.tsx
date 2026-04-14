@@ -6,72 +6,100 @@ import { useGame } from "@/components/GameProvider";
 const features = [
   {
     href: "/smart-notes",
-    title: "Smart Notes",
-    description: "Paste notes or upload slides → get flashcards, summaries & questions",
-    icon: "⬡",
-    color: "from-violet-600 to-indigo-600",
+    title: "Smart Notes → Flashcards",
+    description: "Paste notes or upload slides → get instant flashcards, summaries & key questions",
+    icon: "📝",
+    gradient: "from-violet-500 to-fuchsia-500",
+    glow: "violet",
   },
   {
     href: "/eli5",
-    title: "Explain Like I'm 5",
-    description: "Get simple explanations for any complex topic",
-    icon: "◎",
-    color: "from-amber-500 to-orange-500",
+    title: "Explain Like I am 5",
+    description: "Complex topics explained simply. Perfect for understanding hard stuff fast",
+    icon: "🧠",
+    gradient: "from-amber-500 to-orange-500",
+    glow: "amber",
   },
   {
     href: "/focus",
     title: "Focus Mode",
-    description: "Timer with rewards - earn coins while you study",
-    icon: "◉",
-    color: "from-emerald-500 to-teal-500",
+    description: "Timer + no distractions = earn coins while you study. Level up!",
+    icon: "⚡",
+    gradient: "from-emerald-500 to-cyan-500",
+    glow: "emerald",
   },
 ];
 
 export default function Home() {
   const { coins, level } = useGame();
+  const coinsToNext = level * 100 - coins;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <div className="mb-12">
-        <h1 className="text-3xl font-bold text-white mb-2">Welcome back!</h1>
-        <p className="text-neutral-400">Choose a tool to get started</p>
+      <div className="text-center mb-12">
+        <h1 className="text-5xl font-bold mb-4">
+          <span className="gradient-text">Level up your study game</span>
+        </h1>
+        <p className="text-xl text-white/60">Make studying actually fun. Earn rewards. Crush exams.</p>
       </div>
 
-      <div className="grid gap-6">
-        {features.map((feature) => (
+      <div className="grid gap-5">
+        {features.map((feature, i) => (
           <Link
             key={feature.href}
             href={feature.href}
-            className="group block p-6 bg-neutral-800 rounded-2xl border border-neutral-700 hover:border-violet-500/50 transition-all hover:scale-[1.01]"
+            className="group relative overflow-hidden p-6 rounded-3xl card-gradient border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02]"
           >
-            <div className="flex items-start gap-4">
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center text-2xl text-white shadow-lg`}>
+            <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
+            <div className="relative flex items-center gap-5">
+              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300 glow-${feature.glow}`}>
                 {feature.icon}
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-semibold text-white group-hover:text-violet-400 transition-colors">
+                <h2 className="text-2xl font-bold text-white group-hover:text-violet-300 transition-colors">
                   {feature.title}
                 </h2>
-                <p className="text-neutral-400 mt-1">{feature.description}</p>
+                <p className="text-white/50 mt-1">{feature.description}</p>
               </div>
-              <span className="text-neutral-500 group-hover:text-violet-400 transition-colors">→</span>
+              <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white/50 group-hover:bg-violet-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                →
+              </div>
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="mt-12 p-4 bg-neutral-800 rounded-xl flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">⬢</span>
-          <div>
-            <p className="text-sm text-neutral-400">Your Progress</p>
-            <p className="text-xl font-bold text-white">{coins} coins • Level {level}</p>
+      <div className="mt-10 p-6 rounded-3xl glass">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-2xl shadow-lg">
+              ⬢
+            </div>
+            <div>
+              <p className="text-white/60 text-sm">Total Coins</p>
+              <p className="text-3xl font-bold text-amber-400">{coins}</p>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-white/60 text-sm">Level</p>
+            <p className="text-3xl font-bold gradient-text">{level}</p>
           </div>
         </div>
-        <Link href="/focus" className="px-4 py-2 bg-violet-600 text-white rounded-lg text-sm font-medium hover:bg-violet-500 transition-colors">
-          Start Studying
-        </Link>
+        <div className="h-3 bg-white/10 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-gradient-to-r from-violet-500 via-pink-500 to-amber-500 rounded-full transition-all duration-500"
+            style={{ width: `${((coins % 100) / 100) * 100}%` }}
+          />
+        </div>
+        <p className="text-center text-white/40 text-sm mt-3">{coinsToNext} coins to Level {level + 1}</p>
       </div>
+
+      <Link 
+        href="/focus" 
+        className="block mt-6 text-center py-4 bg-gradient-to-r from-violet-600 to-pink-600 rounded-2xl font-bold text-white hover:opacity-90 transition-opacity shadow-lg shadow-violet-500/30"
+      >
+        Start a Focus Session →
+      </Link>
     </div>
   );
 }
