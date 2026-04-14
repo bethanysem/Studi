@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useGame } from "@/components/GameProvider";
+import { MicroTasks } from "@/components/features/MicroTasks";
 
 const features = [
   {
@@ -44,7 +45,9 @@ export default function Home() {
         <p className="text-xl text-white/60">Make studying actually fun. Earn rewards. Crush exams.</p>
       </div>
 
-      <div className="grid gap-5">
+      <MicroTasks />
+
+      <div className="grid gap-5 mt-6">
         {features.map((feature, i) => (
           <Link
             key={feature.href}
