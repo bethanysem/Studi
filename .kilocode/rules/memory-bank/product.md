@@ -1,44 +1,33 @@
-# Product Context: Next.js Starter Template
+# Product Context: Study App
 
-## Why This Template Exists
+## Why This App Exists
 
-Starting a new Next.js project involves boilerplate setup, configuration decisions, and establishing patterns. This template provides a clean, opinionated starting point that eliminates setup friction and establishes best practices from the start. It's optimized for AI-assisted development, where an AI can quickly extend the template based on user requirements.
+Students struggle with inefficient study methods. This app provides AI-powered tools to make studying more effective and engaging: converting notes to flashcards automatically, simplifying complex topics, and rewarding focused study time.
 
 ## Problems It Solves
 
-1. **Setup Time**: Eliminates boilerplate configuration (TypeScript, Tailwind, ESLint)
-2. **Decision Fatigue**: Pre-made choices for tooling and patterns
-3. **AI Context**: Memory bank provides persistent context for AI assistants
-4. **Extensibility**: Recipe system for adding common features
-5. **Consistency**: Standardized project structure and conventions
+1. **Time-Consuming Note-Taking**: Manual flashcard creation takes forever
+2. **Complex Topics**: Difficult concepts are hard to understand
+3. **Lack of Motivation**: Studying feels like a chore
+4. **Distractions**: Hard to focus on studying
 
 ## How It Should Work (User Flow)
 
-1. User starts with this template
-2. User describes what they want to build to AI assistant
-3. AI adds pages, components, and features as needed
-4. AI uses recipes for common additions (database, auth)
-5. User previews changes via hot reload
-6. Iterate until satisfied
-7. Deploy
+1. User navigates to app → sees dashboard with 3 main features
+2. **Smart Notes**: User pastes notes or uploads file → gets flashcards, summary, questions
+3. **ELI5**: User types topic → gets simplified explanation
+4. **Focus Mode**: User starts timer → earns coins → levels up
 
 ## Key User Experience Goals
 
-- **Zero to Feature Fast**: Get building immediately, no setup required
-- **AI-Friendly**: Memory bank and recipes make AI assistance effective
-- **Flexible Foundation**: Can become any type of application
-- **Best Practices Built-In**: TypeScript strict mode, ESLint, clean structure
+- **Quick Learning**: Generate flashcards in seconds
+- **Simplicity**: One-click simplified explanations
+- **Engagement**: Gamified rewards keep users motivated
+- **Focus**: Distraction-free timer mode
 
-## What This Template Provides
+## What This App Provides
 
-1. **Clean App Structure**: Single page ready for expansion
-2. **Type Safety**: Full TypeScript setup with strict mode
-3. **Modern Styling**: Tailwind CSS 4 ready to use
-4. **Code Quality**: ESLint configured
-5. **Extensibility**: Recipe system for common features
-
-## Integration Points
-
-- **Database**: Use add-database recipe for Drizzle + SQLite
-- **Styling**: Tailwind CSS pre-configured
-- **AI Assistance**: Memory bank for context persistence
+1. **Smart Notes Converter**: Paste or upload → AI generates content
+2. **ELI5 Feature**: Simple explanations for any topic
+3. **Focus Mode**: Timer + coins + levels
+4. **Dashboard**: Quick access to all features
