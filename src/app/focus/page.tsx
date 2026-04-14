@@ -11,24 +11,12 @@ const presets = [
   { label: "90 min", value: 90 },
 ];
 
-const getInitialSessions = (): number => {
-  if (typeof window === "undefined") return 0;
-  const saved = localStorage.getItem("studyhub-sessions-today");
-  const date = localStorage.getItem("studyhub-sessions-date");
-  const today = new Date().toDateString();
-  if (saved && date === today) {
-    return parseInt(saved, 10);
-  }
-  return 0;
-};
-
 export default function FocusPage() {
-  const { coins, level, addCoins } = useGame();
+  const { addCoins, dailyMinutes } = useGame();
   const [minutes, setMinutes] = useState(25);
   const [timeLeft, setTimeLeft] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [sessionsToday, setSessionsToday] = useState(getInitialSessions);
   const [showComplete, setShowComplete] = useState(false);
 
   useEffect(() => {
@@ -39,10 +27,6 @@ export default function FocusPage() {
         if (prev <= 1) {
           const earned = minutes * 2;
           addCoins(earned);
-          const newSessions = sessionsToday + 1;
-          setSessionsToday(newSessions);
-          localStorage.setItem("studyhub-sessions-today", newSessions.toString());
-          localStorage.setItem("studyhub-sessions-date", new Date().toDateString());
           setIsRunning(false);
           setShowComplete(true);
           return 0;
@@ -52,7 +36,7 @@ export default function FocusPage() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [isRunning, isPaused, minutes, sessionsToday, addCoins]);
+  }, [isRunning, isPaused, minutes, addCoins]);
 
   const startTimer = () => {
     setTimeLeft(minutes * 60);
@@ -198,8 +182,8 @@ export default function FocusPage() {
 
       <div className="mt-10 grid grid-cols-2 gap-4">
         <div className="p-6 rounded-2xl glass">
-          <p className="text-white/40 text-sm mb-1">Today is Sessions</p>
-          <p className="text-3xl font-bold text-white">{sessionsToday}</p>
+          <p className="text-white/40 text-sm mb-1">Today is Study Time</p>
+          <p className="text-3xl font-bold text-white">{dailyMinutes} min</p>
         </div>
         <div className="p-6 rounded-2xl glass">
           <p className="text-white/40 text-sm mb-1">Coins per minute</p>

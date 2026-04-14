@@ -31,8 +31,9 @@ const features = [
 ];
 
 export default function Home() {
-  const { coins, level } = useGame();
+  const { coins, level, streak, dailyMinutes, dailyGoal } = useGame();
   const coinsToNext = level * 100 - coins;
+  const dailyProgress = Math.min((dailyMinutes / dailyGoal) * 100, 100);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
@@ -69,7 +70,38 @@ export default function Home() {
         ))}
       </div>
 
-      <div className="mt-10 p-6 rounded-3xl glass">
+      <div className="mt-10 grid grid-cols-2 gap-4">
+        <div className="p-6 rounded-3xl glass">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">🔥</span>
+              <span className="text-white/60 text-sm">Streak</span>
+            </div>
+            <span className="text-2xl font-bold gradient-text">{streak} days</span>
+          </div>
+          {streak > 0 && (
+            <p className="text-white/40 text-xs">Keep it going!</p>
+          )}
+        </div>
+
+        <div className="p-6 rounded-3xl glass">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">📊</span>
+              <span className="text-white/60 text-sm">Today</span>
+            </div>
+            <span className="text-lg font-bold text-emerald-400">{dailyMinutes}/{dailyGoal} min</span>
+          </div>
+          <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+            <div 
+              className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-500"
+              style={{ width: `${dailyProgress}%` }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 p-6 rounded-3xl glass">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-2xl shadow-lg">
